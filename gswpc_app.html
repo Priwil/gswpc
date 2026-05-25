@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d1b4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GSWPC - Good Shepherd World Prayer Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: #0d0d1f;
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    background: #060612;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #aaa;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: linear-gradient(135deg, #0d1b4b 0%, #1a3a6b 60%, #0d2a5a 100%);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 36px;
+    z-index: 99;
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .top-bar-left { display: flex; align-items: center; gap: 12px; }
+
+  .menu-btn {
+    width: 36px; height: 36px;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .menu-btn span {
+    display: block; height: 2px;
+    background: #d4af37; border-radius: 2px;
+  }
+  .menu-btn span:nth-child(1) { width: 20px; }
+  .menu-btn span:nth-child(2) { width: 14px; }
+  .menu-btn span:nth-child(3) { width: 20px; }
+
+  .church-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 600;
+    color: #d4af37; letter-spacing: 0.3px;
+    line-height: 1.3;
+  }
+
+  .church-abbr {
+    font-size: 9px; color: rgba(212,175,55,0.5);
+    letter-spacing: 2.5px;
+  }
+
+  .top-actions { display: flex; gap: 8px; }
+
+  .top-icon-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(212,175,55,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #d4af37; font-size: 16px; cursor: pointer;
+    border: 1px solid rgba(212,175,55,0.2);
+  }
+
+  /* MAIN SCROLL */
+  .scroll-area { overflow-y: auto; padding-bottom: 80px; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 220px;
+    background: linear-gradient(160deg, #0d1b4b 0%, #1a3560 40%, #0a2040 100%);
+    overflow: hidden;
+  }
+
+  .hero-rays {
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg, transparent 0deg, rgba(212,175,55,0.025) 1deg, transparent 2deg);
+  }
+
+  .hero-cross {
+    position: absolute; right: 24px; top: 50%;
+    transform: translateY(-50%); opacity: 0.07;
+  }
+
+  .hero-cross svg { width: 100px; height: 140px; }
+
+  .hero-glow {
+    position: absolute; bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 220px; height: 90px;
+    background: radial-gradient(ellipse, rgba(212,175,55,0.18) 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 24px 28px;
+  }
+
+  .hero-tag {
+    font-size: 9px; letter-spacing: 3px;
+    color: #d4af37; font-weight: 700;
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 22px; font-weight: 700;
+    color: #fff; line-height: 1.2; margin-bottom: 8px;
+  }
+
+  .hero-title span { color: #d4af37; }
+
+  .hero-sub {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    font-weight: 300; letter-spacing: 0.5px;
+  }
+
+  .hero-cta {
+    margin-top: 16px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #d4af37; color: #0d1b4b;
+    padding: 9px 20px; border-radius: 24px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px; width: fit-content;
+    cursor: pointer; border: none;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* QUICK STRIP */
+  .quick-strip {
+    margin: 14px 16px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8942a 100%);
+    border-radius: 16px; padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .quick-strip-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 600; color: #0d1b4b;
+  }
+
+  .quick-strip-sub {
+    font-size: 11px; color: rgba(13,27,75,0.65); margin-top: 3px;
+  }
+
+  .quick-strip-btn {
+    background: #0d1b4b; color: #d4af37;
+    padding: 8px 14px; border-radius: 24px;
+    font-size: 11px; font-weight: 700;
+    cursor: pointer; border: none;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* SECTIONS */
+  .sections-label {
+    padding: 16px 18px 10px;
+    font-size: 10px; letter-spacing: 2.5px;
+    color: rgba(212,175,55,0.55); font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .icons-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; padding: 0 16px 16px;
+  }
+
+  .icon-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.13);
+    border-radius: 16px; padding: 16px 8px 14px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+
+  .icon-card:active {
+    background: rgba(212,175,55,0.12);
+    border-color: rgba(212,175,55,0.45);
+  }
+
+  .icon-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; position: relative;
+  }
+
+  .icon-circle::after {
+    content: '';
+    position: absolute; inset: -2px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(212,175,55,0.25);
+  }
+
+  .icon-label {
+    font-size: 11px; color: rgba(255,255,255,0.72);
+    text-align: center; line-height: 1.35; font-weight: 400;
+  }
+
+  /* VERSE */
+  .verse-block {
+    margin: 4px 16px 20px;
+    padding: 16px 18px;
+    border-left: 3px solid #d4af37;
+    background: rgba(212,175,55,0.05);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .verse-text {
+    font-size: 13px; color: rgba(255,255,255,0.72);
+    font-style: italic; line-height: 1.65;
+  }
+
+  .verse-ref {
+    font-size: 11px; color: #d4af37;
+    margin-top: 8px; font-weight: 700;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #060612;
+    border-top: 1px solid rgba(212,175,55,0.15);
+    display: flex; padding: 10px 0 16px;
+    z-index: 100;
+  }
+
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 3px; cursor: pointer;
+  }
+
+  .nav-icon { font-size: 22px; color: rgba(255,255,255,0.3); }
+  .nav-item.active .nav-icon { color: #d4af37; }
+
+  .nav-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: #d4af37; margin-top: -2px;
+  }
+
+  .nav-label { font-size: 10px; color: rgba(255,255,255,0.3); }
+  .nav-item.active .nav-label { color: #d4af37; }
+
+  /* DRAWER */
+  .drawer-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 200; opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+  .left-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 280px; background: #0a0a1a;
+    z-index: 210;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    border-right: 1px solid rgba(212,175,55,0.1);
+  }
+
+  .left-drawer.open { transform: translateX(0); }
+
+  .drawer-header {
+    background: linear-gradient(160deg, #0d1b4b, #1a3560);
+    padding: 48px 20px 22px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+  }
+
+  .drawer-logo {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: rgba(212,175,55,0.1);
+    border: 2px solid rgba(212,175,55,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+
+  .drawer-church-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 600;
+    color: #d4af37; text-align: center; line-height: 1.5;
+  }
+
+  .drawer-abbr {
+    font-size: 10px; color: rgba(212,175,55,0.45);
+    letter-spacing: 2.5px; text-align: center;
+  }
+
+  .drawer-items { flex: 1; overflow-y: auto; padding: 10px 0; }
+
+  .drawer-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px; cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .drawer-item:active, .drawer-item.active {
+    background: rgba(212,175,55,0.07);
+    border-left-color: #d4af37;
+  }
+
+  .drawer-item-icon {
+    font-size: 20px; color: rgba(212,175,55,0.6);
+    width: 24px; text-align: center;
+  }
+
+  .drawer-item-label {
+    font-size: 14px; color: rgba(255,255,255,0.78);
+  }
+
+  .drawer-item.active .drawer-item-label { color: #d4af37; font-weight: 700; }
+
+  .drawer-divider {
+    height: 1px; background: rgba(255,255,255,0.05);
+    margin: 6px 20px;
+  }
+
+  .drawer-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 11px; color: rgba(255,255,255,0.2);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- DRAWER OVERLAY -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- LEFT DRAWER -->
+<div class="left-drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-logo">✝</div>
+    <div class="drawer-church-name">Good Shepherd<br>World Prayer Centre</div>
+    <div class="drawer-abbr">GSWPC</div>
+  </div>
+  <div class="drawer-items">
+    <div class="drawer-item active">
+      <span class="drawer-item-icon"><i class="ti ti-home"></i></span>
+      <span class="drawer-item-label">Home</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-book"></i></span>
+      <span class="drawer-item-label">Sermons</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-calendar-event"></i></span>
+      <span class="drawer-item-label">Events</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-hands"></i></span>
+      <span class="drawer-item-label">Prayer Requests</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-music"></i></span>
+      <span class="drawer-item-label">Worship</span>
+    </div>
+    <div class="drawer-divider"></div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-users"></i></span>
+      <span class="drawer-item-label">Small Groups</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-coin"></i></span>
+      <span class="drawer-item-label">Give / Tithe</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-video"></i></span>
+      <span class="drawer-item-label">Live Stream</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-broadcast"></i></span>
+      <span class="drawer-item-label">Radio / Podcast</span>
+    </div>
+    <div class="drawer-divider"></div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-map-pin"></i></span>
+      <span class="drawer-item-label">Find Us</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-phone"></i></span>
+      <span class="drawer-item-label">Contact</span>
+    </div>
+    <div class="drawer-item">
+      <span class="drawer-item-icon"><i class="ti ti-settings"></i></span>
+      <span class="drawer-item-label">Settings</span>
+    </div>
+  </div>
+  <div class="drawer-footer">© 2024 GSWPC · All rights reserved</div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <span id="time">9:41</span>
+  <span style="display:flex;gap:8px;align-items:center;">
+    <i class="ti ti-wifi" style="font-size:14px"></i>
+    <i class="ti ti-battery-3" style="font-size:14px"></i>
+  </span>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <div class="menu-btn" onclick="openDrawer()">
+      <span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="church-name">Good Shepherd World Prayer Centre</div>
+      <div class="church-abbr">GSWPC</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="top-icon-btn"><i class="ti ti-search"></i></div>
+    <div class="top-icon-btn"><i class="ti ti-bell"></i></div>
+  </div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="scroll-area">
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-rays"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-cross">
+      <svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="0" width="20" height="140" rx="5" fill="white"/>
+        <rect x="0" y="40" width="100" height="20" rx="5" fill="white"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Welcome Home ✦</div>
+      <div class="hero-title">Rooted in Faith,<br><span>Called to Pray</span></div>
+      <div class="hero-sub">Gathering the nations in worship & prayer</div>
+      <button class="hero-cta">
+        <i class="ti ti-player-play" style="font-size:13px"></i>
+        Watch Live
+      </button>
+    </div>
+  </div>
+
+  <!-- QUICK STRIP -->
+  <div class="quick-strip">
+    <div>
+      <div class="quick-strip-title">Sunday Service</div>
+      <div class="quick-strip-sub">Today · 9:00 AM &amp; 11:30 AM</div>
+    </div>
+    <button class="quick-strip-btn">Join →</button>
+  </div>
+
+  <!-- 9 MINISTRY ICONS -->
+  <div class="sections-label">Ministries &amp; Sections</div>
+
+  <div class="icons-grid">
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(212,175,55,0.1);">🙏</div>
+      <div class="icon-label">Prayer Room</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(100,150,255,0.1);">📖</div>
+      <div class="icon-label">Bible Study</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(255,120,100,0.1);">🎵</div>
+      <div class="icon-label">Worship Team</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(120,200,120,0.1);">👨‍👩‍👧</div>
+      <div class="icon-label">Family Ministry</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(180,100,255,0.1);">🌍</div>
+      <div class="icon-label">World Missions</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(255,200,50,0.1);">🎓</div>
+      <div class="icon-label">Youth Church</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(100,220,200,0.1);">🤝</div>
+      <div class="icon-label">Community Outreach</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(255,160,80,0.1);">💰</div>
+      <div class="icon-label">Give &amp; Tithe</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-circle" style="background:rgba(200,200,255,0.1);">📡</div>
+      <div class="icon-label">Live Stream</div>
+    </div>
+  </div>
+
+  <!-- VERSE -->
+  <div class="verse-block">
+    <div class="verse-text">"The Lord is my shepherd; I shall not want. He makes me lie down in green pastures."</div>
+    <div class="verse-ref">— Psalm 23:1–2</div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon"><i class="ti ti-home"></i></div>
+    <div class="nav-dot"></div>
+    <div class="nav-label">Home</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon"><i class="ti ti-book"></i></div>
+    <div class="nav-label">Sermons</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon"><i class="ti ti-hands"></i></div>
+    <div class="nav-label">Pray</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon"><i class="ti ti-video"></i></div>
+    <div class="nav-label">Live</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon"><i class="ti ti-user"></i></div>
+    <div class="nav-label">Profile</div>
+  </div>
+</div>
+
+<script>
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // Show real time in status bar
+  function updateTime() {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('time').textContent = h + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+
+  // Bottom nav switching
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      document.querySelectorAll('.nav-item').forEach(function(i) { i.classList.remove('active'); });
+      item.classList.add('active');
+    });
+  });
+
+  // Drawer item switching
+  document.querySelectorAll('.drawer-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      document.querySelectorAll('.drawer-item').forEach(function(i) { i.classList.remove('active'); });
+      item.classList.add('active');
+      closeDrawer();
+    });
+  });
+</script>
+</body>
+</html>
